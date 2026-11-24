@@ -27,12 +27,12 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float maxWanderTime = 4f;
 
     [Header("Chase")]
-    [SerializeField] private float chaseSpeed = 2.5f;
+    [SerializeField] private float chaseSpeed = 2f;
     // Starts chasing when the player is this close.
-    [SerializeField] private float detectionRange = 4f;
+    [SerializeField] private float detectionRange = 3f;
     // Gives up when the player is this far away. It's bigger than detectionRange, so the enemy doesn't
     // flick between chasing and giving up when the player stands right on the edge.
-    [SerializeField] private float giveUpRange = 7f;
+    [SerializeField] private float giveUpRange = 5f;
 
     // Shown in the Inspector so you can watch it change during Play.
     [SerializeField] private State currentState = State.Idle;
@@ -193,11 +193,11 @@ public class EnemyAI : MonoBehaviour
         return Vector2.Distance(transform.position, target) < 0.1f;
     }
 
-    private void PlayAnimation(string stateName)
+    private void PlayAnimation(string Skeleton_AI)
     {
         if (animator != null)
         {
-            animator.Play(stateName);
+            animator.Play(Skeleton_AI);
         }
     }
 

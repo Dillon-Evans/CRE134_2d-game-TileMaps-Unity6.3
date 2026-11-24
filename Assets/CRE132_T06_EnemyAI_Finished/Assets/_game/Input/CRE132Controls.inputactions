@@ -28,7 +28,7 @@
                     "name": "Run",
                     "type": "Button",
                     "id": "2156ece9-87d2-4b2e-a273-8211aacc7d31",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
