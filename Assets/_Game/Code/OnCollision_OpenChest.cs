@@ -1,33 +1,38 @@
-using System.Drawing;
+
 using UnityEngine;
 
 public class OnCollision_OpenChest : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public int chestScore = 1; 
+    private bool isOpened = false;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-         Debug.Log("Player collided with " + gameObject.name);
-            // Add logic to open the chest here
+        if (isOpened) return; // Prevent opening twice
+
         if (collision.gameObject.CompareTag("Player"))
         {
-            Transform child = transform.Find("PF Props - Chest 01");
-            // Change the object to the open chest object
-            child.GetComponent<SpriteRenderer>().enabled = false;
-            Transform childOpen = transform.Find("PF Props - Chest 01 Open");
-            childOpen.GetComponent<SpriteRenderer>().enabled = true;
-            Debug.Log("Chest opened!");
-        }
-           
-    }
+            Debug.Log("Player collided with " + gameObject.name);
 
+            Transform child = transform.Find("PF Props - Chest 01");
+            Transform childOpen = transform.Find("PF Props - Chest 01 Open");
+
+            if (child != null && childOpen != null)
+            {
+                child.GetComponent<SpriteRenderer>().enabled = false;
+                childOpen.GetComponent<SpriteRenderer>().enabled = true;
+
+                Debug.Log("Chest opened!");
+
+                // Add score
+                ScoreManager.Instance.AddScore(chestScore);
+
+                isOpened = true;
+            }
+            else
+            {
+                Debug.LogWarning("Chest child objects not found!");
+            }
+        }
+    }
 }
