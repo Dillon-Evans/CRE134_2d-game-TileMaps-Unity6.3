@@ -6,18 +6,34 @@ namespace Cainos.PixelArtTopDown_Basic
 {
     public class TopDownCharacterController : MonoBehaviour
     {
+        private Vector3 startPosition;
+
         public float speed;
 
         private Animator animator;
 
+        public UIManager uiManager;
+
         private void Start()
         {
+           
             animator = GetComponent<Animator>();
+             // Save the starting position when the scene loads
+            startPosition = transform.position;
         }
 
+        public void ResetPlayerPosition()
+        {
+            // Reset the player's position to the starting position
+            transform.position = startPosition;
+        }
 
         private void Update()
         {
+            // Only allow movement when Level UI is active
+            if (!uiManager.LevelUICanvas.enabled)
+            return;
+
             Vector2 dir = Vector2.zero;
             if (Input.GetKey(KeyCode.A))
             {

@@ -5,6 +5,7 @@ public class OnCollision_OpenChest : MonoBehaviour
 {
     public int chestScore = 1; 
     private bool isOpened = false;
+    public AudioSource audioSource;
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -24,6 +25,10 @@ public class OnCollision_OpenChest : MonoBehaviour
 
                 Debug.Log("Chest opened!");
 
+                // Play sound effect
+                if (audioSource != null)
+                    audioSource.Play();
+            
                 // Add score
                 ScoreManager.Instance.AddScore(chestScore);
 
