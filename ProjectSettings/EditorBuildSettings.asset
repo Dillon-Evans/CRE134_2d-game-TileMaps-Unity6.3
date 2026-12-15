@@ -4,5 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Game/Cainos/Pixel Art Top Down - Basic/Scene/2D Game.unity
+    guid: 3a4ec63475b914c449bb9348d88d35e6
   m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
